@@ -11,11 +11,14 @@ export default function PaddockWordmark() {
   const [paused, setPaused] = useState(false);
   const landed = useRef(false);
 
-  const replay = useCallback(() => {
-    if (paused || !landed.current) return;
+  const startTrip = useCallback(() => {
     landed.current = false;
     setTrip(current => current + 1);
-  }, [paused]);
+  }, []);
+
+  const replay = useCallback(() => {
+    if (!paused && landed.current) startTrip();
+  }, [paused, startTrip]);
 
   useEffect(() => {
     if (paused) return;
@@ -24,8 +27,6 @@ export default function PaddockWordmark() {
     }, replayInterval);
     return () => window.clearInterval(timer);
   }, [paused, replay, trip]);
-
-  const motionLabel = paused ? 'Reanudar animación del logo' : 'Pausar animación del logo';
 
   return <div className="brand-header">
     <a className="wordmark" href="#inicio" aria-label="Paddock, inicio" onMouseEnter={replay} onFocus={replay} onClick={replay}>
@@ -47,9 +48,15 @@ export default function PaddockWordmark() {
         </span>
       </span>
     </a>
-    <button className="brand-motion" type="button" aria-label={motionLabel} title={motionLabel} onClick={() => {
-      landed.current = false;
-      setPaused(current => !current);
-    }}><Icon name={paused ? 'play' : 'pause'} /></button>
+    <div className="brand-pedals" role="group" aria-label="Controles del DeLorean">
+      <button className="brand-motion" type="button" aria-label="Frenar DeLorean" title="Frenar DeLorean" data-braked={paused ? '' : undefined} onClick={() => {
+        landed.current = false;
+        setPaused(true);
+      }}><Icon name="brake" /></button>
+      <button className="brand-motion" type="button" aria-label="Acelerar DeLorean" title="Acelerar DeLorean" onClick={() => {
+        setPaused(false);
+        startTrip();
+      }}><Icon name="accelerator" /></button>
+    </div>
   </div>;
 }

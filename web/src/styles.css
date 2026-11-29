@@ -37,9 +37,10 @@ h1, h2, h3, p { margin-top: 0; }
 .site-header { border-bottom: 1px solid #252e3c; }
 .header-inner { min-height: 88px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
 .brand-header { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.brand-pedals { display: flex; flex: none; }
 .brand-motion { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; background: transparent; color: var(--muted); border-radius: 4px; }
-.brand-motion:hover { background: var(--surface-raised); color: var(--accent-light); }
-.brand-motion .icon { width: 14px; height: 14px; }
+.brand-motion:hover, .brand-motion[data-braked] { background: var(--surface-raised); color: var(--accent-light); }
+.brand-motion .icon { width: 18px; height: 18px; }
 .wordmark {
   --trip-duration: 3.6s;
   display: inline-flex;
@@ -449,5 +450,5 @@ h1 em { font-style: normal; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .brand-motion { display: none; }
+  .brand-pedals { display: none; }
 }
