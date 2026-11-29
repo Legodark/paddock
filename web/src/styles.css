@@ -36,10 +36,14 @@ h1, h2, h3, p { margin-top: 0; }
 .skip-link:focus { clip-path: none; }
 .site-header { border-bottom: 1px solid #252e3c; }
 .header-inner { min-height: 88px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
+.brand-header { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.brand-motion { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; background: transparent; color: var(--muted); border-radius: 4px; }
+.brand-motion:hover { background: var(--surface-raised); color: var(--accent-light); }
+.brand-motion .icon { width: 14px; height: 14px; }
 .wordmark {
   --trip-duration: 3.6s;
   display: inline-flex;
-  flex: none;
+  min-width: 0;
   align-items: center;
   max-width: 100%;
   min-height: 44px;
@@ -58,7 +62,7 @@ h1, h2, h3, p { margin-top: 0; }
   padding-inline-start: .34em;
 }
 .brand-car img { display: block; width: 100%; height: auto; }
-.brand-vehicle { position: relative; display: block; animation: time-jump var(--trip-duration) both; }
+.brand-vehicle { position: relative; display: block; animation: time-jump 4.8s both; }
 .brand-speedometer {
   position: absolute;
   inset-inline-start: 55%;
@@ -143,9 +147,10 @@ h1, h2, h3, p { margin-top: 0; }
   94%, 100% { transform: translateX(-100%); }
 }
 @keyframes time-jump {
-  0%, 81% { opacity: 1; translate: 0; }
-  94%, 100% { opacity: 0; translate: .22em; }
+  0%, 61%, 100% { opacity: 1; translate: 0; }
+  71%, 92% { opacity: 0; translate: .22em; }
 }
+.brand-lockup[data-paused] *, .brand-lockup[data-paused] *::after { animation: none; }
 nav { display: flex; flex-wrap: wrap; align-items: center; max-width: 100%; gap: 34px; color: var(--muted); font-size: 13px; font-weight: 550; }
 nav a { padding-block: 12px; transition: color .15s; }
 nav a:hover, nav .nav-active { color: #fff; }
@@ -444,4 +449,5 @@ h1 em { font-style: normal; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .brand-motion { display: none; }
 }
